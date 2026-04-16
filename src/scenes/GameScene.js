@@ -274,7 +274,7 @@ class GameScene extends Phaser.Scene {
         
         const starIcon = this.add.graphics();
         starIcon.fillStyle(0xffff00, 1);
-        starIcon.fillStar(35, GameConfig.GAME_HEIGHT - 32, 5, 12, 6);
+        this.drawStar(starIcon, 35, GameConfig.GAME_HEIGHT - 32, 5, 12, 6);
         
         this.scoreText = this.add.text(100, GameConfig.GAME_HEIGHT - 32, '0', {
             fontSize: '24px',
@@ -285,6 +285,30 @@ class GameScene extends Phaser.Scene {
         }).setOrigin(0.5);
         
         this.uiContainer.add([scoreBg, scoreGlow, starIcon, this.scoreText]);
+    }
+    
+    drawStar(graphics, x, y, points, outerRadius, innerRadius) {
+        const path = [];
+        const step = Math.PI / points;
+        
+        for (let i = 0; i < points * 2; i++) {
+            const radius = i % 2 === 0 ? outerRadius : innerRadius;
+            const angle = i * step - Math.PI / 2;
+            path.push({
+                x: x + Math.cos(angle) * radius,
+                y: y + Math.sin(angle) * radius
+            });
+        }
+        
+        graphics.beginPath();
+        graphics.moveTo(path[0].x, path[0].y);
+        
+        for (let i = 1; i < path.length; i++) {
+            graphics.lineTo(path[i].x, path[i].y);
+        }
+        
+        graphics.closePath();
+        graphics.fillPath();
     }
     
     updateUI() {
