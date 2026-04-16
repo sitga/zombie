@@ -33,7 +33,7 @@ class GameScene extends Phaser.Scene {
         const height = GameConfig.GAME_HEIGHT;
         
         const bg = this.add.graphics();
-        bg.fillGradientStyle(0x0a0a1e, 0x0a0a1e, 0x151530, 0x151530, 1);
+        bg.fillStyle(0x0a0a1e, 1);
         bg.fillRect(0, 0, width, height);
         
         for (let i = 0; i < 100; i++) {
@@ -481,6 +481,19 @@ class GameScene extends Phaser.Scene {
                     }
                 }
             });
+        });
+        
+        this.zombies.forEach((zombie) => {
+            if (!zombie.isAlive) return;
+            
+            const distance = Phaser.Math.Distance.Between(
+                zombie.x, zombie.y,
+                this.player.x, this.player.y
+            );
+            
+            if (distance < zombie.size / 2 + GameConfig.PLAYER.SIZE / 2 + 5) {
+                zombie.attack();
+            }
         });
     }
     
