@@ -105,7 +105,7 @@ class Zombie {
     }
     
     updateAI() {
-        if (!this.target.isAlive) {
+        if (!this.target || !this.target.isAlive) {
             this.findNewTarget();
             return;
         }
