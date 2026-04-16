@@ -22,7 +22,7 @@ class VictoryScene extends Phaser.Scene {
         const height = GameConfig.GAME_HEIGHT;
         
         const bg = this.add.graphics();
-        bg.fillGradientStyle(0x001a00, 0x001a00, 0x000a00, 0x000a00, 1);
+        bg.fillStyle(0x001a00, 1);
         bg.fillRect(0, 0, width, height);
         
         for (let i = 0; i < 50; i++) {
@@ -171,10 +171,7 @@ class VictoryScene extends Phaser.Scene {
         });
         
         restartHitArea.on('pointerdown', () => {
-            this.cameras.main.fade(500, 0, 0, 0);
-            this.time.delayedCall(500, () => {
-                this.scene.start('GameScene');
-            });
+            this.scene.start('GameScene');
         });
         
         const menuY = height - 120;
@@ -215,10 +212,7 @@ class VictoryScene extends Phaser.Scene {
         });
         
         menuHitArea.on('pointerdown', () => {
-            this.cameras.main.fade(500, 0, 0, 0);
-            this.time.delayedCall(500, () => {
-                this.scene.start('StartScene');
-            });
+            this.scene.start('StartScene');
         });
     }
     
